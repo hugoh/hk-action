@@ -222,6 +222,7 @@ Findings come from hk steps that set `diagnostic_format`. See hk's
 | `command` | `check` | `check`, `fix`, or `run <hook>`. |
 | `files` | `all` | `all` (`--all`), `changed` (`--from-ref <base> --to-ref HEAD`), or `none` (select files yourself in `args`). |
 | `base` | pull request base, or the commit before a push | Commit or branch `files: changed` compares with. |
+| `profile` | | hk profiles to enable, comma or whitespace separated; each is passed as `--profile <name>`. |
 | `args` | | Extra hk arguments, split on whitespace. |
 | `github-annotations` | `auto` | `auto`, `true` or `false`; see [Annotations](#annotations). |
 | `sarif` | | Write SARIF to this path, relative to `working-directory`. |

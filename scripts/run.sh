@@ -13,6 +13,11 @@ git rev-parse --git-dir >/dev/null 2>&1 ||
 cmd=() extra=()
 split_words cmd "$INPUT_COMMAND"
 split_words extra "$INPUT_ARGS"
+profiles=() profile_args=()
+split_words profiles "${INPUT_PROFILE//,/ }"
+for p in ${profiles[@]+"${profiles[@]}"}; do
+  profile_args+=(--profile "$p")
+done
 
 # A commit that exists here, or that can be fetched. Without it hk would
 # compare against an empty tree and check every file, which looks like a pass
@@ -90,7 +95,7 @@ fi
 [ "$annotations" = false ] || reports+=(--github-annotations)
 output github-annotations "$annotations"
 
-full=("$hk" "${cmd[@]}" ${selection[@]+"${selection[@]}"} ${extra[@]+"${extra[@]}"} ${reports[@]+"${reports[@]}"})
+full=("$hk" "${cmd[@]}" ${selection[@]+"${selection[@]}"} ${profile_args[@]+"${profile_args[@]}"} ${extra[@]+"${extra[@]}"} ${reports[@]+"${reports[@]}"})
 printf '+ hk'
 printf ' %q' "${full[@]:1}"
 printf '\n'

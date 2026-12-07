@@ -36,6 +36,13 @@ case "$INPUT_FILES" in
   *) die "input 'files' must be 'all', 'changed' or 'none', got '$INPUT_FILES'" ;;
 esac
 
+profiles=()
+split_words profiles "${INPUT_PROFILE//,/ }"
+for p in ${profiles[@]+"${profiles[@]}"}; do
+  [[ "$p" =~ ^!?[A-Za-z0-9_.-]+$ ]] ||
+    die "input 'profile' must be names such as 'ci' or 'ci,slow', got '$INPUT_PROFILE'"
+done
+
 case "$INPUT_GITHUB_ANNOTATIONS" in
   auto | true | false) ;;
   *) die "input 'github-annotations' must be 'auto', 'true' or 'false', got '$INPUT_GITHUB_ANNOTATIONS'" ;;

@@ -60,6 +60,12 @@ inputs:
       branch's first push, a manual run) all files are checked.
     required: false
     default: ${{ github.event.pull_request.base.sha || github.event.before }}
+  profile:
+    description: >-
+      hk profiles to enable, passed as `--profile <name>` for each name.
+      Separate several with commas or whitespace. Empty passes none.
+    required: false
+    default: ""
   args:
     description: >-
       Extra arguments for hk, split on whitespace, such as
@@ -136,6 +142,7 @@ runs:
         INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
         INPUT_COMMAND: ${{ inputs.command }}
         INPUT_FILES: ${{ inputs.files }}
+        INPUT_PROFILE: ${{ inputs.profile }}
         INPUT_GITHUB_ANNOTATIONS: ${{ inputs.github-annotations }}
         INPUT_FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
       run: bash "$GITHUB_ACTION_PATH/scripts/validate.sh"
@@ -167,6 +174,7 @@ runs:
         INPUT_COMMAND: ${{ inputs.command }}
         INPUT_FILES: ${{ inputs.files }}
         INPUT_BASE: ${{ inputs.base }}
+        INPUT_PROFILE: ${{ inputs.profile }}
         INPUT_ARGS: ${{ inputs.args }}
         INPUT_GITHUB_ANNOTATIONS: ${{ inputs.github-annotations }}
         INPUT_SARIF: ${{ inputs.sarif }}
