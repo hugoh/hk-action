@@ -11,7 +11,7 @@ name: test
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'claude/profile-ci-try-*']
   workflow_dispatch:
 
 permissions: {}
