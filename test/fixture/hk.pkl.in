@@ -1,6 +1,6 @@
-// Two checks over *.txt with no tools beyond a POSIX shell, grep and sed:
+// Three checks over *.txt with no tools beyond a POSIX shell, grep and sed:
 // one that passes on the fixture's files and one that fails when a file says
-// TODO. @HK_VERSION@ is replaced by test/fixture.sh.
+// TODO, plus one that runs only under profiles. @HK_VERSION@ is replaced by test/fixture.sh.
 amends "package://github.com/jdx/hk/releases/download/v@HK_VERSION@/hk@@HK_VERSION@#/Config.pkl"
 
 local linters = new Mapping<String, Step> {
@@ -18,6 +18,14 @@ local linters = new Mapping<String, Step> {
     shell = "sh -c"
     check = #"out=$(grep -Hn TODO {{files}} /dev/null) || exit 0; printf '%s\n' "$out" | sed 's/^\([^:]*\):\([0-9]*\):/\1:\2:1: error: /'; exit 1"#
     diagnostic_format = "gcc"
+  }
+  // Runs only when both profiles are enabled (a step needs all of its
+  // positive profiles) and leaves a marker, so tests can tell whether the
+  // action's `profile` input reached hk.
+  ["profile-marker"] {
+    profiles = List("ci", "extra")
+    shell = "sh -c"
+    check = "touch profile-ran"
   }
 }
 

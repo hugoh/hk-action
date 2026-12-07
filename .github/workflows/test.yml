@@ -301,3 +301,60 @@ jobs:
           test "$EXIT_CODE" = 0
           mise which jq
           test "$(mise exec -- jq --version)" = jq-1.7.1
+
+  # A step needs all of its profiles, so the marker appears only when the
+  # action passed both `--profile ci` and `--profile extra`.
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Create the fixture
+        id: fixture
+        run: |
+          root="$RUNNER_TEMP/fixture"
+          test/fixture.sh init "$root" "$HK_VERSION" >/dev/null
+          echo "seed=$root/seed" >> "$GITHUB_OUTPUT"
+
+      - name: No profile
+        uses: $/
+        with:
+          version: ${{ env.HK_VERSION }}
+          working-directory: ${{ steps.fixture.outputs.seed }}
+          args: --no-fail-fast
+
+      - name: Marker absent without the profiles
+        env:
+          SEED: ${{ steps.fixture.outputs.seed }}
+        run: test ! -e "$SEED/profile-ran"
+
+      - name: One of the two profiles
+        uses: $/
+        with:
+          version: ${{ env.HK_VERSION }}
+          working-directory: ${{ steps.fixture.outputs.seed }}
+          profile: ci
+          args: --no-fail-fast
+
+      - name: Marker still absent with one profile
+        env:
+          SEED: ${{ steps.fixture.outputs.seed }}
+        run: test ! -e "$SEED/profile-ran"
+
+      - name: Both profiles, comma and space separated
+        uses: $/
+        with:
+          version: ${{ env.HK_VERSION }}
+          working-directory: ${{ steps.fixture.outputs.seed }}
+          profile: ci, extra
+          args: --no-fail-fast
+
+      - name: Marker present with both profiles
+        env:
+          SEED: ${{ steps.fixture.outputs.seed }}
+        run: test -e "$SEED/profile-ran"
