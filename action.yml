@@ -142,7 +142,6 @@ runs:
         INPUT_WORKING_DIRECTORY: ${{ inputs.working-directory }}
         INPUT_COMMAND: ${{ inputs.command }}
         INPUT_FILES: ${{ inputs.files }}
-        INPUT_PROFILE: ${{ inputs.profile }}
         INPUT_GITHUB_ANNOTATIONS: ${{ inputs.github-annotations }}
         INPUT_FAIL_ON_ERROR: ${{ inputs.fail-on-error }}
       run: bash "$GITHUB_ACTION_PATH/scripts/validate.sh"
